@@ -20,6 +20,8 @@ namespace MauiProjectBWeather.Views
     {
         private OpenWeatherService _service;
         private CityPicture _city;
+        private GroupedForecast _groupedForecast;
+        public ForecastItem CurrentWeather => _groupedForecast.Items.First().First();
 
         public ForecastPage(CityPicture city)
         {
@@ -44,6 +46,13 @@ namespace MauiProjectBWeather.Views
         private async Task LoadForecast()
         {
             Forecast forecast = await _service.GetForecastAsync(_city.Name);
+            _groupedForecast = new GroupedForecast()
+            {
+                City = forecast.City,
+                Items = forecast.Items.GroupBy(i => i.DateTime.Date)
+            };
+            listView.ItemsSource = _groupedForecast.Items;
+            TopWeatherStack.BindingContext = CurrentWeather;
         }
     }
 }

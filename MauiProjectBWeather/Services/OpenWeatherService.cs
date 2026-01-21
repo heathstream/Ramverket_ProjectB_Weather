@@ -13,7 +13,7 @@ namespace MauiProjectBWeather.Services
 {
     public class OpenWeatherService
     {
-        readonly string _apiKey = "your-api-key";
+        readonly string _apiKey = "0b0dae875b0b8ae9265dbdac4329a51e";
 
         readonly HttpClient _httpClient = new HttpClient();
         readonly string _apiUri = "https://api.openweathermap.org/data/2.5/forecast";
@@ -52,7 +52,9 @@ namespace MauiProjectBWeather.Services
                     Temperature = wdle.main.temp,
                     WindSpeed = wdle.wind.speed,
                     Description = wdle.weather.First().description,
-                    Icon = $"https://openweathermap.org/img/w/{wdle.weather.First().icon}.png"
+                    Icon = $"https://openweathermap.org/img/w/{wdle.weather.First().icon}.png",
+                    Humidity = wdle.main.humidity,
+                    Pressure = wdle.main.pressure
                 }).ToList()
             };
             return forecast;

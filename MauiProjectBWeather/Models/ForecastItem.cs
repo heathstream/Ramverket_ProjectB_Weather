@@ -9,6 +9,8 @@ namespace MauiProjectBWeather.Models
         public double WindSpeed { get; set; }
         public string Description { get; set; }
         public string Icon { get; set; }
+        public int Humidity { get; set; }
+        public double Pressure { get; set; }
         public override string ToString() => $"{Description}, temperature: {Temperature} degC, wind: {WindSpeed} m/s";
     }
 }

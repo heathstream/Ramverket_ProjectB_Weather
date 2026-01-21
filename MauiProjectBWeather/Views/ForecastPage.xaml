@@ -2,38 +2,91 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:models="clr-namespace:MauiProjectBWeather.Models"
+             xmlns:views="clr-namespace:MauiProjectBWeather.Views"
              x:Class="MauiProjectBWeather.Views.ForecastPage">
     <ContentPage.Content>
-        <StackLayout>
-            <Button Text="Refresh" Clicked="Button_Clicked" />
-            <ListView x:Name="GroupedForecast" IsGroupingEnabled="true" HasUnevenRows="true">
-                <ListView.GroupHeaderTemplate>
-                    <DataTemplate>
-                        <ViewCell Height="40">
-                            <Grid HeightRequest="40" BackgroundColor="White" Padding="5">
-                                <Label FontSize="16" TextColor="Blue" VerticalOptions="Center" Text="{Binding Key, StringFormat='{0:D}'}" />
-                            </Grid>
-                        </ViewCell>
-                    </DataTemplate>
-                </ListView.GroupHeaderTemplate>
-                <ListView.ItemTemplate>
-                    <DataTemplate x:DataType="models:ForecastItem">
-                        <ViewCell>
-                            <Grid ColumnDefinitions="Auto,*" Padding="3">
-                                <Image Grid.Column="0" Source="{Binding Icon}" HeightRequest="50" VerticalOptions="Start" Margin="0,3,0,3"/>
-                                <Grid Grid.Column="1" RowDefinitions="Auto,Auto,Auto" Padding="5">
-                                    <Label Grid.Row="0" FontSize="12" FontAttributes="Bold" Text="{Binding DateTime, StringFormat='{0:t}'}"/>
-                                    <Label Grid.Row="1" FontAttributes="Bold" Text="{Binding Description}"/>
-                                    <Grid Grid.Row="2" ColumnDefinitions="Auto,Auto">
-                                        <Label Grid.Column="0" Text="{Binding Temperature, StringFormat='Temperature: {0}°C'}" Margin="0,0,10,0"/>
-                                        <Label Grid.Column="1" Text="{Binding WindSpeed, StringFormat='Windspeed: {0}m/s'}"/>
+        <Grid>
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="200"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="600"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="1" Grid.Row="0" StrokeShape="RoundRectangle 0,0,100,100">
+                <BoxView Grid.Column="1" Grid.Row="0">
+                    <BoxView.Background>
+                        <LinearGradientBrush EndPoint="0,0" StartPoint="0,1">
+                            <GradientStop Color="LightSkyBlue" Offset="0.0"/>
+                            <GradientStop Color="DeepSkyBlue" Offset="1.0"/>
+                        </LinearGradientBrush>
+                    </BoxView.Background>
+                </BoxView>
+            </Border>
+            
+            <VerticalStackLayout x:Name="TopWeatherStack" Grid.Column="1" HorizontalOptions="Center" VerticalOptions="Center" Spacing="10" Padding="0,-24,0,0">
+                
+                <HorizontalStackLayout Spacing="20">
+                    <Image WidthRequest="100" HeightRequest="100" Source="{Binding Icon}"/>
+                    <VerticalStackLayout Spacing="-15">
+                        <Label Text="{Binding Temperature, StringFormat='{0:F1}°'}" FontSize="80"/>
+                        <Label Text="{Binding Description}" FontSize="20"/>
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+                <BoxView HeightRequest="2" WidthRequest="300" BackgroundColor="White"/>
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="50">
+                    <VerticalStackLayout HorizontalOptions="Center">
+                        <Label Text="{Binding WindSpeed, StringFormat='{0:F1}m/s'}"/>
+                        <Label Text="Wind"/>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout HorizontalOptions="Center">
+                        <Label Text="{Binding Humidity, StringFormat='{0:F1}%'}"/>
+                        <Label Text="Humidity"/>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout HorizontalOptions="Center">
+                        <Label Text="{Binding Pressure, StringFormat='{0:F1} hPa'}"/>
+                        <Label Text="Pressure"/>
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+                
+            </VerticalStackLayout>
+
+            <StackLayout Padding="15" Spacing="15" Grid.Column="1" Grid.Row="1">
+                <Button Text="Refresh" TextColor="White" BackgroundColor="LightSkyBlue" FontAttributes="Bold" FontSize="16" Clicked="Button_Clicked" WidthRequest="100" HorizontalOptions="Start"/>
+                <ListView x:Name="listView" IsGroupingEnabled="true" HasUnevenRows="true">
+                    <ListView.GroupHeaderTemplate>
+                        <DataTemplate>
+                            <ViewCell Height="40">
+                                <Grid HeightRequest="40" BackgroundColor="DeepSkyBlue" Padding="10">
+                                    <Label FontSize="16" FontAttributes="Bold" TextColor="White" VerticalOptions="Center" Text="{Binding Key, StringFormat='{0:D}'}" />
+                                </Grid>
+                            </ViewCell>
+                        </DataTemplate>
+                    </ListView.GroupHeaderTemplate>
+                    <ListView.ItemTemplate>
+                        <DataTemplate x:DataType="models:ForecastItem">
+                            <ViewCell>
+                                <Grid ColumnDefinitions="Auto,*" Padding="3">
+                                    <Image Grid.Column="0" Source="{Binding Icon}" HeightRequest="50" VerticalOptions="Start" Margin="0,3,0,3"/>
+                                    <Grid Grid.Column="1" RowDefinitions="Auto,Auto,Auto" Padding="5">
+                                        <Label Grid.Row="0" FontSize="12" FontAttributes="Bold" Text="{Binding DateTime, StringFormat='{0:t}'}"/>
+                                        <Label Grid.Row="1" FontAttributes="Bold" Text="{Binding Description}"/>
+                                        <Grid Grid.Row="2" ColumnDefinitions="Auto,Auto">
+                                            <Label Grid.Column="0" Text="{Binding Temperature, StringFormat='Temperature: {0}°C'}" Margin="0,0,10,0"/>
+                                            <Label Grid.Column="1" Text="{Binding WindSpeed, StringFormat='Windspeed: {0}m/s'}"/>
+                                        </Grid>
                                     </Grid>
                                 </Grid>
-                            </Grid>
-                        </ViewCell>
-                    </DataTemplate>
-                </ListView.ItemTemplate>
-            </ListView>
-        </StackLayout>
+                            </ViewCell>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </StackLayout>
+        </Grid>
+        
     </ContentPage.Content>
 </ContentPage>

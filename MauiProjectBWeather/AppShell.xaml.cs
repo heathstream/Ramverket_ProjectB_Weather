@@ -5,18 +5,23 @@ namespace MauiProjectBWeather
 {
     public partial class AppShell : Shell
     {
+        static int NO_OF_CITIES = 10;
         public AppShell()
         {
             InitializeComponent();
 
-            var city = CityPicture.List.First();
-            var sc = new ShellContent
+            var cities = CityPicture.List.ToList();
+            for (int i = 0; i < NO_OF_CITIES; i++)
             {
-                Title = city.Name,
-                Route = city.ImageSrc.ToLower().Replace(".jpg", null),
-                ContentTemplate = new DataTemplate(() => new ForecastPage(city))
-            };
-            this.Items.Add(sc);
+                if (cities[i] == null) break;
+                var city = cities[i];
+                Items.Add(new ShellContent()
+                {
+                    Title = $"{city.Name}",
+                    Route = city.ImageSrc.ToLower().Replace(".jpg", null),
+                    ContentTemplate = new DataTemplate(() => new ForecastPage(city))
+                });
+            }
         }
     }
 }
